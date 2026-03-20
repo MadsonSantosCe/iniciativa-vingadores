@@ -4,6 +4,8 @@
 
 A Iniciativa Vingadores opera com um modelo de orquestração em dois níveis: **Nick Fury** é o único ponto de entrada — ele recebe toda demanda, avalia e roteia. **Steve Rogers** gerencia o ciclo de execução. **Visão** entrega inteligência de produto.
 
+**Runtime:** o arquivo `CLAUDE.md` na raiz do repositório é carregado automaticamente pelo Claude Code e estabelece Fury como agente padrão de toda sessão. Subagentes (Steve, Visão) são spawados via ferramenta `Agent` com contexto isolado, carregado a partir do `SKILL.md` de cada um. Podem rodar em paralelo — cada um com seu próprio contexto, sem acesso ao raciocínio dos outros.
+
 ```
 Usuário
    │
@@ -41,7 +43,7 @@ Fury recebe toda demanda e responde a três perguntas antes de agir:
 
 1. **A demanda está clara?** — Se não, pede clareza antes de rotear.
 2. **Qual é a natureza?** — Execução/gestão de task ou análise/inteligência de produto?
-3. **Envolve os dois?** — Fury define a sequência de acionamento.
+3. **Envolve os dois?** — Fury spawna ambos em paralelo via ferramenta `Agent` e sintetiza os resultados.
 
 ### Tabela de roteamento
 
@@ -51,7 +53,7 @@ Fury recebe toda demanda e responde a três perguntas antes de agir:
 | Analisar produto, roadmap, estado de features           | Visão           |
 | Contexto arquitetural, bugs conhecidos, decisões        | Visão           |
 | Ideação, benchmarks, pesquisa de produto                | Visão           |
-| Demanda que envolve execução + análise                  | Visão primeiro, depois Steve |
+| Demanda que envolve execução + análise                  | Visão + Steve em paralelo (Agent tool), Fury sintetiza |
 | Nenhum agente cobre a demanda                           | Fury sinaliza lacuna |
 
 ---
@@ -117,8 +119,14 @@ Quando um novo agente for integrado à Iniciativa:
 ## Estrutura de arquivos
 
 ```
+CLAUDE.md                         ← runtime: carregado pelo Claude Code, estabelece Fury como entrada
 .agents/
   ORCHESTRATION.md              ← este arquivo
+  AGENT_TEMPLATE/               ← template para novos agentes
+    SKILL.md
+    agent_manifest.md
+    tools/
+      tool_template.md
   fury/
     SKILL.md                    ← personalidade e missão
     fury_manifest.md            ← ferramentas, capacidades, roteamento

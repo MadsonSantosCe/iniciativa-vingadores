@@ -54,6 +54,30 @@
 
 ---
 
+## Runtime
+
+Este agente é spawado pelo **Nick Fury** via ferramenta `Agent` do Claude Code.
+O contexto inicial do subagente é o conteúdo deste `SKILL.md` + a tarefa específica roteada pelo Fury.
+
+```
+Agent(
+  prompt="[conteúdo do SKILL.md]\n\n---\n\nTarefa: [descrição da tarefa]",
+  subagent_type="general-purpose"
+)
+```
+
+**Ferramentas disponíveis no spawn:**
+
+| Ferramenta | Permitida? |
+|------------|------------|
+| {{Tool 1}} | {{Sim / Não}} |
+| {{Tool 2}} | {{Sim / Não}} |
+
+O agente opera com contexto isolado — não enxerga o histórico da conversa principal
+nem o raciocínio de outros agentes. O `SKILL.md` deve ser auto-suficiente.
+
+---
+
 ## Fora de escopo
 
 - {{O que este agente não faz — papel de outro agente}}
