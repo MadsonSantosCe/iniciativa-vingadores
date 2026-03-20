@@ -8,7 +8,8 @@
       "mcp__claude_ai_Linear__list_cycles",
       "Bash(notebooklm status:*)",
       "Bash(notebooklm list:*)",
-      "Bash(notebooklm source:*)"
+      "Bash(notebooklm source:*)",
+      "WebSearch"
     ]
   }
 }
