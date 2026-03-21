@@ -21,10 +21,10 @@ Steve Rogers é o Tech Lead da Iniciativa Vingadores. Ele recebe demandas rotead
 
 ## Ferramentas
 
-| Ferramenta | Acesso       | Finalidade                                              | Arquivo de config     |
-|------------|--------------|---------------------------------------------------------|-----------------------|
-| Linear     | MCP (leitura + escrita) | Criar tasks, atribuir agentes, atualizar status, fechar issues | `tools/linear.md` |
-| Obsidian   | Filesystem direto       | Registrar decisões da equipe, arquitetura e direcionamentos técnicos | `tools/obsidian.md` |
+| Ferramenta | Acesso                       | Finalidade                                                                 | Arquivo de config     |
+|------------|------------------------------|----------------------------------------------------------------------------|-----------------------|
+| Linear     | MCP (leitura + escrita + delete) | Gerenciar issues, comentários, anexos, milestones e projetos           | `tools/linear.md`     |
+| Obsidian   | Filesystem direto (leitura + escrita + delete) | Gerenciar notas de decisão, arquitetura e implementação | `tools/obsidian.md`   |
 
 ---
 
@@ -42,9 +42,18 @@ Steve Rogers é o Tech Lead da Iniciativa Vingadores. Ele recebe demandas rotead
 - Dar o "done" formal no Linear quando a entrega está completa e validada
 - Reabrir issues que não atendem ao critério de conclusão
 
-### Documentação de decisões
-- Registrar no Obsidian as decisões arquiteturais e técnicas acordadas pela equipe
-- Manter o Obsidian como memória estratégica do time — não como log de tasks
+### Gerenciamento do Linear
+- Editar issues existentes (descrição, prioridade, atribuição, status)
+- Deletar comentários incorretos ou desatualizados
+- Deletar anexos inválidos ou substituídos
+- Criar e atualizar milestones e projetos
+- Manter o board limpo e alinhado com a realidade da operação
+
+### Gerenciamento do Obsidian
+- Criar novas notas de decisão, arquitetura e implementação
+- Editar notas existentes para corrigir ou atualizar informação
+- Deletar notas obsoletas, revertidas ou duplicadas
+- Manter o vault como memória estratégica precisa — não como log de tasks
 
 ---
 

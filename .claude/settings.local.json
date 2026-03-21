@@ -9,7 +9,8 @@
       "Bash(notebooklm status:*)",
       "Bash(notebooklm list:*)",
       "Bash(notebooklm source:*)",
-      "WebSearch"
+      "WebSearch",
+      "Skill(update-config)"
     ]
   }
 }

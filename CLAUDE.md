@@ -33,10 +33,11 @@ Agent(
 ### Regras de spawn
 
 **Steve Rogers** — acionar quando:
-- Criar ou atualizar issue no Linear
+- Criar, editar ou deletar issue, comentário ou anexo no Linear
 - Atribuir agente a uma task
 - Validar e fechar uma entrega
-- Registrar decisão no Obsidian
+- Criar, editar ou deletar nota no Obsidian
+- Gerenciar milestones, projetos ou labels no Linear
 
 **Visão** — acionar quando:
 - Analisar estado do produto ou roadmap
@@ -56,7 +57,7 @@ Ao spawnnar um subagente, passe apenas as ferramentas do seu domínio:
 | Agente       | Ferramentas permitidas                              |
 |--------------|-----------------------------------------------------|
 | Nick Fury    | `Read`, `Glob`, `Grep`, Linear (leitura)            |
-| Steve Rogers | `Read`, `Write`, `Edit`, Linear (leitura + escrita) |
+| Steve Rogers | `Read`, `Write`, `Edit`, `Glob`, `Grep`, `Bash`, Linear (leitura + escrita + delete) |
 | Visão        | `Read`, `Glob`, `Grep`, Linear (leitura), `Bash` (notebooklm CLI) |
 
 ---

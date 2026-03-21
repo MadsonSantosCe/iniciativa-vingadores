@@ -12,30 +12,51 @@
 
 ## Finalidade
 
-Para Steve Rogers, o Linear é o campo de batalha — é onde as demandas se tornam missões, as missões são atribuídas aos agentes certos e o progresso é acompanhado até a conclusão. Diferente do Visão (que usa o Linear principalmente para leitura), **Steve usa o Linear principalmente para escrever**: criar, atribuir e fechar.
+Para Steve Rogers, o Linear é o campo de batalha — e ele é o seu gerenciador pleno. **Steve lê, cria, edita e deleta** o que for necessário para manter o board limpo, preciso e alinhado com a realidade da operação.
 
 ---
 
 ## Operações disponíveis
 
-### Escrita (uso primário)
+### Leitura
 
-| Operação         | Quando usar                                                                 |
-|------------------|-----------------------------------------------------------------------------|
-| `save_issue`     | Criar nova issue com título, descrição, contexto, prioridade e agente       |
-| `save_issue`     | Atualizar status de uma issue (In Progress → Done, reabrir, etc.)           |
-| `save_comment`   | Adicionar contexto, decisão ou bloqueio em uma issue                        |
+| Operação                | Quando usar                                                     |
+|-------------------------|-----------------------------------------------------------------|
+| `list_issues`           | Verificar issues existentes, evitar duplicidade, auditar board  |
+| `get_issue`             | Detalhar uma issue para análise, atualização ou validação       |
+| `list_projects`         | Identificar o projeto correto para a nova issue                 |
+| `list_issue_statuses`   | Consultar os status disponíveis no workflow                     |
+| `get_issue_status`      | Verificar o estado atual de uma issue                           |
+| `list_teams`            | Confirmar o time correto para atribuição                        |
+| `list_comments`         | Ler comentários antes de responder ou corrigir                  |
+| `get_milestone`         | Consultar milestone vinculada a uma issue ou projeto            |
+| `list_milestones`       | Listar milestones disponíveis                                   |
+| `list_users`            | Identificar membros disponíveis para atribuição                 |
+| `get_user`              | Detalhar um usuário específico                                  |
+| `list_cycles`           | Consultar ciclos ativos e planejados                            |
+| `list_issue_labels`     | Consultar labels disponíveis antes de criar ou editar           |
+| `list_project_labels`   | Consultar labels de projeto                                     |
+| `get_project`           | Detalhar um projeto específico                                  |
+| `get_team`              | Detalhar um time específico                                     |
+| `get_attachment`        | Consultar anexo vinculado a uma issue                           |
 
-### Leitura (uso secundário — antes de criar)
+### Escrita e edição
 
-| Operação              | Quando usar                                                     |
-|-----------------------|-----------------------------------------------------------------|
-| `list_issues`         | Verificar se já existe issue similar antes de criar             |
-| `get_issue`           | Detalhar uma issue existente para análise ou atualização        |
-| `list_projects`       | Identificar o projeto correto para a nova issue                 |
-| `list_issue_statuses` | Consultar os status disponíveis no workflow                     |
-| `get_issue_status`    | Verificar o estado atual de uma issue                           |
-| `list_teams`          | Confirmar o time correto para atribuição                        |
+| Operação             | Quando usar                                                                 |
+|----------------------|-----------------------------------------------------------------------------|
+| `save_issue`         | Criar nova issue ou atualizar status, descrição e atribuição                |
+| `save_comment`       | Adicionar contexto, decisão ou bloqueio em uma issue                        |
+| `save_milestone`     | Criar ou atualizar milestone de projeto                                     |
+| `save_project`       | Criar ou atualizar projeto no Linear                                        |
+| `create_issue_label` | Criar nova label quando necessário                                          |
+| `create_attachment`  | Anexar referência externa (doc, link, arquivo) a uma issue                  |
+
+### Exclusão
+
+| Operação            | Quando usar                                                                  |
+|---------------------|------------------------------------------------------------------------------|
+| `delete_comment`    | Remover comentário incorreto, duplicado ou desatualizado                     |
+| `delete_attachment` | Remover anexo inválido ou substituído                                        |
 
 ---
 

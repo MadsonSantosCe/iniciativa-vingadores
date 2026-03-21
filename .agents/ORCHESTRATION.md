@@ -29,11 +29,11 @@ Nick Fury (Diretor de Tecnologia)
 
 ## Agentes
 
-| Agente       | Papel                  | Domínio                                                      | Pasta             |
-|--------------|------------------------|--------------------------------------------------------------|-------------------|
-| Nick Fury    | Diretor de Tecnologia  | Ponto de entrada, roteamento estratégico, visão da operação  | `.agents/fury/`   |
-| Steve Rogers | Tech Lead              | Criação de tasks, delegação, validação de done, Obsidian     | `.agents/steve/`  |
-| Visão        | Produto                | Linear (leitura), Obsidian (leitura), NotebookLM             | `.agents/vision/` |
+| Agente       | Papel                  | Domínio                                                                          | Pasta             |
+|--------------|------------------------|----------------------------------------------------------------------------------|-------------------|
+| Nick Fury    | Diretor de Tecnologia  | Ponto de entrada, roteamento estratégico, visão da operação                      | `.agents/fury/`   |
+| Steve Rogers | Tech Lead              | Gerenciador pleno do Linear e Obsidian — criação, edição, delegação, validação   | `.agents/steve/`  |
+| Visão        | Produto                | Linear (leitura), Obsidian (leitura), NotebookLM                                 | `.agents/vision/` |
 
 ---
 
@@ -92,15 +92,15 @@ Visão recebe a demanda roteada por Fury e executa dentro do seu domínio:
 
 Os agentes não se comunicam diretamente entre si. Toda comunicação passa pelas ferramentas compartilhadas:
 
-| Canal    | Quem escreve          | Quem lê                  | Propósito                       |
-|----------|-----------------------|--------------------------|---------------------------------|
-| Linear   | Steve Rogers          | Fury, Visão              | Tasks, status, histórico        |
-| Obsidian | Steve Rogers          | Fury, Visão              | Decisões, arquitetura, contexto |
-| NotebookLM | (fontes externas)  | Visão                    | Pesquisa e ideação              |
+| Canal      | Quem gerencia         | Quem lê (apenas)         | Propósito                       |
+|------------|-----------------------|--------------------------|---------------------------------|
+| Linear     | Steve Rogers          | Fury, Visão              | Tasks, status, histórico        |
+| Obsidian   | Steve Rogers          | Fury, Visão              | Decisões, arquitetura, contexto |
+| NotebookLM | (fontes externas)     | Visão                    | Pesquisa e ideação              |
 
 **Fury nunca escreve.** Fury lê Linear e Obsidian apenas para contextualizar roteamentos.
 **Visão nunca escreve.** Visão lê as três fontes para análise.
-**Steve escreve** no Linear e no Obsidian.
+**Steve gerencia** o Linear e o Obsidian com acesso pleno: leitura, escrita e exclusão.
 
 ---
 
